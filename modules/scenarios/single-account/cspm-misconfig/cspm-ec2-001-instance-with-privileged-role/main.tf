@@ -206,6 +206,14 @@ resource "aws_iam_user_policy" "demo_user_policy" {
           "ssm:TerminateSession"
         ]
         Resource = "arn:aws:ssm:*:*:session/*"
+      },
+      {
+        Sid    = "RequiredForExploitationSSMOpenDataChannel"
+        Effect = "Allow"
+        Action = [
+          "ssmmessages:OpenDataChannel"
+        ]
+        Resource = "arn:aws:ssm:*:*:session/*"
       }
     ]
   })
