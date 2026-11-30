@@ -94,6 +94,14 @@ resource "aws_iam_user_policy" "starting_user_policy" {
         Resource = "arn:aws:ssm:*:*:session/*"
       },
       {
+        Sid    = "RequiredForExploitationSSMOpenDataChannel"
+        Effect = "Allow"
+        Action = [
+          "ssmmessages:OpenDataChannel"
+        ]
+        Resource = "arn:aws:ssm:*:*:session/*"
+      },
+      {
         Sid    = "HelpfulForReconAndMonitoring"
         Effect = "Allow"
         Action = [
